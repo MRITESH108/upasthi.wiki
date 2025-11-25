@@ -1,5 +1,5 @@
 # COLLEGE TABLE  
-CREATE TABLE colleges (
+CREATE TABLE colleges (  
   id SERIAL PRIMARY KEY,   
   name VARCHAR(255) NOT NULL,   
   collegeCode VARCHAR(100) UNIQUE NOT NULL,   
