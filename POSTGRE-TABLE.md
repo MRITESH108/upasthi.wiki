@@ -34,3 +34,14 @@ CREATE TABLE attendance_records (
   UNIQUE(college_id, student_id, record_date)     
 );      
 
+
+# DAILY CODES   
+CREATE TABLE daily_codes (    
+  id SERIAL PRIMARY KEY,    
+  college_id INTEGER NOT NULL REFERENCES colleges(id) ON DELETE CASCADE,     
+  code VARCHAR(10) NOT NULL UNIQUE,     
+  generated_at TIMESTAMP DEFAULT NOW(),          
+  expires_at TIMESTAMP NOT NULL,         
+  created_by INTEGER REFERENCES users(id),       
+  UNIQUE(college_id, generated_at::date)      
+);        
