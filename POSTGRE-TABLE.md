@@ -53,6 +53,6 @@ CREATE TABLE daily_codes (
   code VARCHAR(10) NOT NULL UNIQUE,     
   generated_at TIMESTAMP DEFAULT NOW(),          
   expires_at TIMESTAMP NOT NULL,         
-  created_by INTEGER REFERENCES users(id),       
-  UNIQUE(college_id, generated_at::date)      
+  created_by INTEGER REFERENCES colleges(id) ON DELETE SET NULL,       
+  UNIQUE(college_id, generated_at)      
 );        
