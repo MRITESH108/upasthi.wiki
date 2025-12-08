@@ -8,8 +8,8 @@ CREATE TABLE colleges (
 );
 
 
-# STUDENTS/ADMIN TABLE  
-CREATE TABLE users(
+# STUDENTS TABLE    
+CREATE TABLE students(   
   id SERIAL PRIMARY KEY,    
   collegeId INT NOT NULL REFERENCES colleges(id) ON DELETE CASCADE,       
   name VARCHAR(255) NOT NULL,       
@@ -17,8 +17,7 @@ CREATE TABLE users(
   password VARCHAR(255) NOT NULL,     
   address TEXT,    
   startSessionYear INT NOT NULL,    
-  dob DATE NOT NULL,    
-  role VARCHAR(20) DEFAULT 'student' CHECK (role IN ('student', 'admin'))    
+  dob DATE NOT NULL,         
 );       
 
 
