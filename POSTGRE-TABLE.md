@@ -41,7 +41,7 @@ CREATE TABLE attendance_records (
   record_date DATE NOT NULL,      
   status VARCHAR(20) DEFAULT 'absent' CHECK (status IN ('pending', 'present', 'absent')),    
   marked_at TIMESTAMP DEFAULT NOW(),         
-  updated_by INTEGER REFERENCES students(id),        
+  updated_by INTEGER REFERENCES admins(id),        
   UNIQUE(college_id, student_id, record_date)     
 );      
 
